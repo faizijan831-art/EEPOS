@@ -1,0 +1,37 @@
+name: Build Windows Portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'app/**'
+      - 'main.js'
+      - 'package.json'
+      - '.github/workflows/build-exe.yml'
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build portable .exe
+        run: npm run dist:win
+
+      - name: Upload portable .exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EE-POS-ENP-v16-Portable-EXE
+          path: dist/*.exe
