@@ -1,0 +1,29 @@
+{
+  "name": "ee-pos-enp",
+  "version": "16.0.0",
+  "description": "EE POS ENP v16.0 Final Opening Desktop Build",
+  "main": "main.js",
+  "scripts": {
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.eepos.enp.v16",
+    "productName": "EE-POS-ENP",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
